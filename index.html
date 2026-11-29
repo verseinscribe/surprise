@@ -88,22 +88,36 @@
     const errorMessage = document.getElementById("errorMessage");
     let bhaiTapped = false;
 
-    bhaiButton.addEventListener("click", () => {
-      if (!bhaiTapped) {
-        bhaiTapped = true;
-        // Record this attempt separately, even if she does not submit a final answer.
-        logBhaiAttempt();
-        bhaiButton.textContent = "Friend";
-        bhaiButton.setAttribute("aria-label", "Friend");
-        bhaiButton.title = "Surprise! It changed to Friend.";
-        friendButton.hidden = true;
-        document.querySelector(".choices").style.gridTemplateColumns = "repeat(2, 1fr)";
-        bhaiButton.focus();
-      } else {
-        submitAnswer("Friend");
+    // Clicking whichever button currently says "Bhai" swaps the two choices.
+    // Clicking the button that says "Friend" submits the Friend answer.
+    function updateChoiceLabels() {
+      bhaiButton.setAttribute("aria-label", bhaiButton.textContent);
+      friendButton.setAttribute("aria-label", friendButton.textContent);
+      bhaiButton.title = "";
+      friendButton.title = "";
+    }
+
+    function handleChoiceClick(button) {
+      if (button.textContent.trim() === "Bhai") {
+        if (!bhaiTapped) {
+          bhaiTapped = true;
+          logBhaiAttempt();
+        }
+        const firstLabel = bhaiButton.textContent;
+        bhaiButton.textContent = friendButton.textContent;
+        friendButton.textContent = firstLabel;
+        updateChoiceLabels();
+        button.animate(
+          [{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }],
+          { duration: 260, easing: "ease-out" }
+        );
+        return;
       }
-    });
-    friendButton.addEventListener("click", () => submitAnswer("Friend"));
+      submitAnswer("Friend");
+    }
+
+    bhaiButton.addEventListener("click", () => handleChoiceClick(bhaiButton));
+    friendButton.addEventListener("click", () => handleChoiceClick(friendButton));
 
     async function logPageVisit() {
       try {
