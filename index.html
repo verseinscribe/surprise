@@ -147,7 +147,10 @@
       }
     }
 
-    // Record each page opening; Supabase created_at stores the server timestamp.\n    logPageVisit();\n\n    async function submitAnswer(answer) {
+    // Record each page opening; Supabase created_at stores the server timestamp.
+    logPageVisit();
+
+    async function submitAnswer(answer) {
       const buttons = [bhaiButton, friendButton];
       buttons.forEach(button => button.disabled = true);
       errorMessage.textContent = "Saving your answer…";
