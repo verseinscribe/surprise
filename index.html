@@ -96,7 +96,9 @@
         bhaiButton.textContent = "Friend";
         bhaiButton.setAttribute("aria-label", "Friend");
         bhaiButton.title = "Surprise! It changed to Friend.";
-        friendButton.focus();
+        friendButton.hidden = true;
+        document.querySelector(".choices").style.gridTemplateColumns = "repeat(2, 1fr)";
+        bhaiButton.focus();
       } else {
         submitAnswer("Friend");
       }
