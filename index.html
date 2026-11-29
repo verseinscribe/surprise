@@ -69,6 +69,7 @@
         <button id="friendButton" type="button">Friend</button>
       </div>
       <p class="hint">Choose whichever answer feels right. Your selection will be saved so Jayvansh can see your response.</p>
+      <p class="hint">For transparency: this page records when it is opened (date and time), but does not collect your identity or location.</p>
       <p id="errorMessage" class="error" role="status" aria-live="polite"></p>
     </section>
     <section id="resultView" class="result" aria-live="polite">
@@ -104,6 +105,27 @@
     });
     friendButton.addEventListener("click", () => submitAnswer("Friend"));
 
+    async function logPageVisit() {
+      try {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/khushi_interactions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            recipient_name: "Khushi",
+            event_type: "website_opened"
+          })
+        });
+        if (!response.ok) throw new Error("Could not record page visit.");
+      } catch (error) {
+        console.error("Page visit logging failed:", error);
+      }
+    }
+
     async function logBhaiAttempt() {
       try {
         const response = await fetch(SUPABASE_URL + "/rest/v1/khushi_interactions", {
@@ -125,7 +147,7 @@
       }
     }
 
-    async function submitAnswer(answer) {
+    // Record each page opening; Supabase created_at stores the server timestamp.\n    logPageVisit();\n\n    async function submitAnswer(answer) {
       const buttons = [bhaiButton, friendButton];
       buttons.forEach(button => button.disabled = true);
       errorMessage.textContent = "Saving your answer…";
