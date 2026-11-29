@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff1f7" />
   <meta name="description" content="A tiny question for Khushi, created by Jayvansh." />
-  <title>Question for Khushi 🎀</title>
+  <title>Question for Khushi</title>
   <style>
     :root { color-scheme: light; --pink:#ec4899; --purple:#8b5cf6; --ink:#34243d; }
     * { box-sizing:border-box; }
@@ -32,7 +32,7 @@
     .hello { margin:0 0 8px; color:#a34a86; font-size:15px; font-weight:700; }
     h1 { margin:0; font-size:clamp(32px,8vw,48px); letter-spacing:-.04em; }
     .question { margin:15px 0 25px; color:#806b86; font-size:18px; }
-    .choices { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .choices { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
     button {
       border:0; min-height:58px; border-radius:18px; padding:13px 9px;
       font:800 16px/1.2 inherit; font-size:16px; font-weight:800;
@@ -40,7 +40,6 @@
       box-shadow:0 5px 0 #f4c5dd; transition:transform .18s,box-shadow .18s,background .18s;
     }
     button:nth-child(2) { background:#eee8ff; box-shadow:0 5px 0 #d7c9fa; }
-    button:nth-child(3) { background:#fff0d9; box-shadow:0 5px 0 #f4d9a9; font-size:22px; }
     button:hover { transform:translateY(-3px); }
     button:active { transform:translateY(2px); box-shadow:none; }
     button:focus-visible { outline:3px solid #8b5cf6; outline-offset:4px; }
@@ -68,7 +67,6 @@
       <div class="choices" aria-label="Choose an answer">
         <button id="bhaiButton" type="button">Bhai</button>
         <button id="friendButton" type="button">Friend</button>
-        <button id="bowButton" type="button" aria-label="Bow">🎀</button>
       </div>
       <p class="hint">Choose whichever answer feels right. Your selection will be saved so Jayvansh can see your response.</p>
       <p id="errorMessage" class="error" role="status" aria-live="polite"></p>
@@ -86,7 +84,6 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__FtllvHJRM_NY0VDk660oQ_SOnjltpd";
     const bhaiButton = document.getElementById("bhaiButton");
     const friendButton = document.getElementById("friendButton");
-    const bowButton = document.getElementById("bowButton");
     const errorMessage = document.getElementById("errorMessage");
     let bhaiTapped = false;
 
@@ -106,7 +103,6 @@
       }
     });
     friendButton.addEventListener("click", () => submitAnswer("Friend"));
-    bowButton.addEventListener("click", () => submitAnswer("🎀"));
 
     async function logBhaiAttempt() {
       try {
@@ -130,7 +126,7 @@
     }
 
     async function submitAnswer(answer) {
-      const buttons = [bhaiButton, friendButton, bowButton];
+      const buttons = [bhaiButton, friendButton];
       buttons.forEach(button => button.disabled = true);
       errorMessage.textContent = "Saving your answer…";
       try {
@@ -154,10 +150,6 @@
           document.getElementById("resultEmoji").textContent = "💗";
           document.getElementById("resultTitle").textContent = "Ohhh!";
           document.getElementById("resultText").textContent = "I am your Friend! Thanks for your answer.";
-        } else {
-          document.getElementById("resultEmoji").textContent = "🎀";
-          document.getElementById("resultTitle").textContent = "A mystery choice!";
-          document.getElementById("resultText").textContent = "Thanks for your answer, Khushi!";
         }
         result.classList.add("show");
       } catch (error) {
