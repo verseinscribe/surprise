@@ -93,6 +93,8 @@
     bhaiButton.addEventListener("click", () => {
       if (!bhaiTapped) {
         bhaiTapped = true;
+        // Record this attempt separately, even if she does not submit a final answer.
+        logBhaiAttempt();
         bhaiButton.textContent = "Friend";
         bhaiButton.setAttribute("aria-label", "Friend");
         bhaiButton.title = "Surprise! It changed to Friend.";
@@ -105,6 +107,27 @@
     });
     friendButton.addEventListener("click", () => submitAnswer("Friend"));
     bowButton.addEventListener("click", () => submitAnswer("🎀"));
+
+    async function logBhaiAttempt() {
+      try {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/khushi_interactions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            recipient_name: "Khushi",
+            event_type: "bhai_button_clicked"
+          })
+        });
+        if (!response.ok) throw new Error("Could not record Bhai button click.");
+      } catch (error) {
+        console.error("Bhai button click logging failed:", error);
+      }
+    }
 
     async function submitAnswer(answer) {
       const buttons = [bhaiButton, friendButton, bowButton];
